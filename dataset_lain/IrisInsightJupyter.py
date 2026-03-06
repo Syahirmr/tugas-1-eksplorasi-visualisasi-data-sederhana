@@ -1,0 +1,44 @@
+# %%
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+
+# %%
+iris = load_iris(as_frame=True)
+data = iris.frame.copy()
+data["species"] = data["target"].map(dict(enumerate(iris.target_names)))
+
+# %%
+display(data.head(10))
+
+# %%
+rata_petal = data.groupby("species")[["petal length (cm)", "petal width (cm)"]].mean().round(2)
+display(rata_petal)
+
+# %%
+plt.figure(figsize=(8, 6))
+
+for species in data["species"].unique():
+    subset = data[data["species"] == species]
+    plt.scatter(
+        subset["petal length (cm)"],
+        subset["petal width (cm)"],
+        label=species
+    )
+
+plt.title("Sebaran Petal Length vs Petal Width pada Dataset Iris")
+plt.xlabel("Petal Length (cm)")
+plt.ylabel("Petal Width (cm)")
+plt.legend()
+plt.show()
+
+# %%
+mean_petal_length = data.groupby("species")["petal length (cm)"].mean()
+
+plt.figure(figsize=(8, 5))
+plt.bar(mean_petal_length.index, mean_petal_length.values)
+plt.title("Rata-rata Petal Length per Species")
+plt.xlabel("Species")
+plt.ylabel("Rata-rata Petal Length (cm)")
+plt.show()
+# %%
